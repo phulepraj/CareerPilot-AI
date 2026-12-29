@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications | CareerPilot AI</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>CareerPilot AI</h1>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Home</a> |
+        <a href="{% url 'my_applications' %}">My Applications</a> |
+        <a href="{% url 'job_preferences' %}">Job Preferences</a>
+    </nav>
+
+    <hr>
+
+    <h2>My Applications</h2>
+
+    <p>Track your job application attempts and update their status.</p>
+
+    <table>
+        <tr>
+            <th>Company</th>
+            <th>Job Role</th>
+            <th>Location</th>
+            <th>Attempted Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for application in applications %}
+        <tr>
+            <td>{{ application.job.company_name }}</td>
+            <td>{{ application.job.job_role }}</td>
+            <td>{{ application.job.location }}</td>
+            <td>{{ application.first_attempted_at|date:"d-m-Y H:i" }}</td>
+
+            <td>
+                <strong>Current Status:</strong>
+
+                <span class="status-badge
+                    {% if application.status == 'Attempted' %}attempted
+                    {% elif application.status == 'Applied' %}applied
+                    {% elif application.status == 'Not Applied' %}not-applied
+                    {% elif application.status == 'Interview' %}interview
+                    {% elif application.status == 'Selected' %}selected
+                    {% elif application.status == 'Rejected' %}rejected
+                    {% endif %}">
+                    {{ application.status }}
+                </span>
+
+                <form method="POST"
+                    action="{% url 'update_application_status' application.id %}"
+                    style="margin-top: 10px;">
+
+                    {% csrf_token %}
+
+                    <label>Change Status:</label>
+
+                    <select name="status" required>
+                        <option value="" selected disabled>Select new status</option>
+
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Save Changes</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">You have not attempted any job applications yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

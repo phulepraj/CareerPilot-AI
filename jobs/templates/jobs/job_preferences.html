@@ -1,0 +1,45 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Search Preferences | CareerPilot AI</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="preferences-page">
+
+    <div class="preferences-container">
+
+        <div class="preferences-header">
+            <h1>CareerPilot AI</h1>
+            <p>Find opportunities that match your career goals.</p>
+        </div>
+
+        <div class="preferences-card">
+
+            <h2>Job Search Preferences</h2>
+
+            <p class="preferences-description">
+                Tell us what kind of job you are looking for.
+                We'll use your preferences to find suitable opportunities.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">Save Preferences</button>
+            </form>
+
+            <div class="preferences-back">
+                <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

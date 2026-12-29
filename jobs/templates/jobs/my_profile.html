@@ -1,0 +1,75 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile | CareerPilot AI</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="profile-page">
+
+    <div class="profile-container">
+
+        <h1>CareerPilot AI</h1>
+
+        <nav>
+            <a href="{% url 'dashboard' %}">Home</a>
+            <a href="{% url 'my_applications' %}">My Applications</a>
+            <a href="{% url 'job_preferences' %}">Job Preferences</a>
+            <a href="{% url 'my_profile' %}">My Profile</a>
+        </nav>
+
+        <div class="profile-content">
+
+            <h2>My Profile</h2>
+
+            <div class="profile-card">
+
+                <div class="profile-icon">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <h3>Personal Information</h3>
+
+                <div class="profile-details">
+
+                    <p>
+                        <strong>Username</strong>
+                        <span>{{ request.user.username }}</span>
+                    </p>
+
+                    <p>
+                        <strong>First Name</strong>
+                        <span>{{ request.user.first_name }}</span>
+                    </p>
+
+                    <p>
+                        <strong>Last Name</strong>
+                        <span>{{ request.user.last_name }}</span>
+                    </p>
+
+                    <p>
+                        <strong>Email</strong>
+                        <span>{{ request.user.email }}</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a class="profile-back" href="{% url 'dashboard' %}">
+                ← Back to Dashboard
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}" class="profile-logout">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

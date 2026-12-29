@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilot AI | Your Career Journey Starts Here</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="home-page">
+
+    <nav>
+        <a href="{% url 'home' %}">CareerPilot AI</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Get Started</a>
+    </nav>
+
+    <header>
+        <h1>Your Career Journey Starts Here!</h1>
+
+        <p>
+            Discover job opportunities, find roles that match your preferences,
+            and manage your job application journey in one place.
+        </p>
+
+        <a href="{% url 'register' %}">Get Started</a>
+        <a href="{% url 'login' %}">Login</a>
+    </header>
+
+    <section id="features">
+        <h2>What CareerPilot AI Offers</h2>
+
+        <div>
+            <h3>Smart Job Discovery</h3>
+            <p>Explore job opportunities from external job listings.</p>
+        </div>
+
+        <div>
+            <h3>Personalized Job Preferences</h3>
+            <p>Find opportunities based on your location, experience and salary preferences.</p>
+        </div>
+
+        <div>
+            <h3>Application Tracking</h3>
+            <p>Record your application attempts and monitor their progress.</p>
+        </div>
+
+        <div>
+            <h3>Personal Dashboard</h3>
+            <p>Manage your job search activities in one place.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About CareerPilot AI</h2>
+        <p>
+            CareerPilot AI helps job seekers organize their job search,
+            discover opportunities and keep track of their application journey.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 CareerPilot AI. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

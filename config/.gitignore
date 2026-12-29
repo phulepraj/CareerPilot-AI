@@ -1,0 +1,29 @@
+# Virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Database files
+*.sqlite3
+careerpilot_backup.json
+db_backup.sqlite3
+
+# Static and media files
+staticfiles/
+media/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+careerpilot_backup.json
+db_backup.sqlite3

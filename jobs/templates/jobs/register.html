@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | CareerPilot AI</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container">
+
+    <div class="auth-image">
+        <img src="{% static 'images/career-register.jpg' %}"
+            alt="Career opportunities">
+
+        <div class="auth-overlay">
+            <h1>CareerPilot AI</h1>
+            <p>Your next career opportunity starts here.</p>
+        </div>
+    </div>
+
+    <div class="auth-form">
+        <h2>Create Account</h2>
+        <p>Join CareerPilot AI today.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

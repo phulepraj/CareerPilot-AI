@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html> 
+    <head>     
+        <title>CareerPilot AI</title> 
+        <link rel="stylesheet" href="{% static 'style.css' %}">
+    </head>
+
+<body>
+
+<h1>CareerPilot AI</h1>
+
+<nav>
+    <a href="{% url 'dashboard' %}">Home</a> |
+    <a href="{% url 'my_applications' %}">My Applications</a> |
+    <a href="{% url 'job_preferences' %}">Job Preferences</a> |
+    <a href="{% url 'my_profile' %}">My Profile</a> |
+
+    {% if request.user.is_authenticated %}
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="nav-logout">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+<h2>Welcome to Your Career Dashboard!</h2>
+
+<p>Discover job opportunities matching your preferences.</p>
+
+<h3>Live Job Opportunities</h3>
+
+{% if jobs %}
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Company</th>
+        <th>Job Role</th>
+        <th>Location</th>
+        <th>Salary</th>
+        <th>Experience</th>
+        <th>Apply</th>
+    </tr>
+
+{% for job in jobs %}
+
+<tr>
+    <td>{{ job.company_name }}</td>
+    <td>{{ job.job_role }}</td>
+    <td>{{ job.location }}</td>
+    <td>
+        {% if job.salary %}
+            {{ job.salary }}
+        {% else %}
+            Not disclosed
+        {% endif %}
+    </td>
+
+    <td>{{ job.experience_required }}</td>
+
+    <td>
+        <a href="{% url 'apply_for_job' job.id %}">
+            Apply Now
+        </a>
+    </td>
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+{% else %}
+
+<p>No jobs found. Please check your Job Search Preferences.</p>
+
+{% endif %}
+
+<br>
+
+<a href="{% url 'job_preferences' %}">
+    Edit Job Preferences
+</a>
+
+<br><br>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
